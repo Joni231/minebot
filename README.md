@@ -6,9 +6,18 @@ Automatischer Strip-Mining-Bot für Diamanten. **Taste M:** Start/Stopp.
 
 ## ⬇️ Download
 
+**[Alle Downloads (Mod + Meteor-Addon)](https://github.com/Joni231/minebot/releases/latest)**
+
+Direkt die normale Mod:
 **[minebot-2.0.0.jar herunterladen](https://github.com/Joni231/minebot/raw/main/download/minebot-2.0.0.jar)**
 
 (Die Datei liegt im Ordner [`download/`](download/).)
+
+## Meteor-Addon
+
+Du nutzt **[Meteor Client](https://meteorclient.com)**? Dann nimm statt der normalen Mod die **Meteor-Addon-Version** (`minebot-meteor-….jar`, gleicher Download-Link oben unter „Releases“). Im Meteor-Menü findest du sie in der Kategorie **„Bots“** als Modul **`mining-bot`**. Einschalten öffnet das Menü (Start/Fortsetzen). Ausschalten = Bot stoppt.
+
+Für das Addon brauchst du Meteor Client für 26.3 und die Fabric API im Mods-Ordner. Nicht zusammen mit der normalen Mod benutzen.
 
 ## Installieren
 

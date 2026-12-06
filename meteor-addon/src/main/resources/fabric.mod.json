@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "minebot-meteor",
+	"version": "${version}",
+	"name": "Mining-Bot (Meteor-Addon)",
+	"description": "Strip-Mining-Bot. Einschalten: Menue oeffnen. Ausschalten: Bot stoppt.",
+	"authors": [
+		"Joni231"
+	],
+	"contact": {
+		"sources": "https://github.com/Joni231/minebot"
+	},
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"meteor": [
+			"de.minebot.meteor.Addon"
+		]
+	},
+	"mixins": [
+		"minebot-meteor.mixins.json"
+	],
+	"custom": {
+		"meteor-client:color": "80,200,220"
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"meteor-client": "*"
+	},
+	"breaks": {
+		"minebot": "*"
+	}
+}
