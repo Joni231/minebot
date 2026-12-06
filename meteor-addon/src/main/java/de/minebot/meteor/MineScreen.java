@@ -1,12 +1,11 @@
 package de.minebot.meteor;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /** Fenster nach Druck auf M: neu starten, fortsetzen, Steine einlagern an/aus. */
-public class MineScreen extends Screen {
+public class MineScreen extends VScreen {
 	public MineScreen() {
 		super(Component.literal("Mining-Bot"));
 	}
@@ -42,8 +41,7 @@ public class MineScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	protected void draw(Gfx graphics, int mouseX, int mouseY, float delta) {
 		MineConfig c = MineConfig.C;
 		int cx = this.width / 2;
 		graphics.centeredText(this.font, "Mining-Bot", cx, 12, 0xFFFFFFFF);

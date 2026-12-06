@@ -1,14 +1,12 @@
 package de.minebot;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -18,7 +16,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -200,7 +197,7 @@ public final class Miner {
 			return;
 		}
 		boolean ourChest = phase == Phase.DEPOSIT && p.containerMenu != p.inventoryMenu;
-		if (mc.gui.screen() != null && !ourChest) { // Chat, Pause-Menü o. Ä. offen -> pausieren
+		if (V.screen() != null && !ourChest) { // Chat, Pause-Menü o. Ä. offen -> pausieren
 			ctl.releaseAll(mc);
 			if (mc.gameMode.isDestroying()) mc.gameMode.stopDestroyBlock();
 			status = "Pause (Menü offen)";
@@ -512,7 +509,7 @@ public final class Miner {
 			miningPos = pos.immutable();
 		}
 		mc.gameMode.continueDestroyBlock(pos, h.side());
-		p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getAttackAnimation(), false);
+		V.swingAttack(p);
 		miningTicks++;
 	}
 
@@ -560,7 +557,7 @@ public final class Miner {
 		if (Util.angle(p.getYRot(), p.getXRot(), r[0], r[1]) > 8f) return true;
 		Util.select(slot);
 		InteractionResult res = mc.gameMode.useItemOn(p, InteractionHand.MAIN_HAND, new BlockHitResult(h.vec(), h.side(), h.pos(), false));
-		if (res instanceof InteractionResult.Success) p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getInteractAnimation(), false);
+		if (res instanceof InteractionResult.Success) V.swingUse(p, InteractionHand.MAIN_HAND, p.getMainHandItem());
 		return true;
 	}
 
@@ -763,7 +760,7 @@ public final class Miner {
 			pocket = null;
 			return;
 		}
-		Util.click(Util.menuSlot(slot), 1, ContainerInput.THROW);
+		Util.click(Util.menuSlot(slot), 1, InvClick.THROW);
 	}
 
 	/** Nächster Stapel Steine zum Wegwerfen (eine Reserve an Bau-Blöcken bleibt immer). */
@@ -806,7 +803,7 @@ public final class Miner {
 					if (depTicks % 2 != 0 || !Util.usable()) return;
 					int s = nextJunkSlot();
 					if (s >= 0) {
-						Util.click(Util.menuSlot(s), 1, ContainerInput.THROW);
+						Util.click(Util.menuSlot(s), 1, InvClick.THROW);
 						return;
 					}
 				}
@@ -895,7 +892,7 @@ public final class Miner {
 				}
 				lastQuickSlot = target.index;
 				lastQuickCount = target.getItem().getCount();
-				mc.gameMode.handleContainerInput(menu.containerId, target.index, 0, ContainerInput.QUICK_MOVE, p);
+				V.click(menu.containerId, target.index, 0, InvClick.QUICK_MOVE, p);
 			}
 		}
 	}
@@ -1010,8 +1007,8 @@ public final class Miner {
 		float charge = p.getAttackStrengthScale(0f);
 		if (best <= 2.9 && charge >= 0.98f && Util.lookHits(p, mob, 2.95)) {
 			mc.gameMode.attack(p, mob);
-			p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getAttackAnimation(), false);
-			p.connection.send(ServerboundPunchPacket.INSTANCE);
+			V.swingAttack(p);
+			V.punch(p);
 			return true;
 		}
 		ctl.use = hasShield && charge < 0.9f && best < 4.0;
@@ -1174,7 +1171,7 @@ public final class Miner {
 		}
 	}
 
-	public void drawHud(GuiGraphicsExtractor g) {
+	public void drawHud(Gfx g) {
 		if (!active) return;
 		Minecraft mc = Util.mc();
 		if (mc.player == null) return;
@@ -1186,7 +1183,7 @@ public final class Miner {
 
 	void msg(String s) {
 		LocalPlayer p = Util.mc().player;
-		if (p != null) p.sendSystemMessage(Component.literal("§b[Mining-Bot]§r " + s));
+		if (p != null) V.chat(Component.literal("§b[Mining-Bot]§r " + s));
 	}
 
 	private static boolean lavaNearExcept(BlockPos pos, Direction except) {

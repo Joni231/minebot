@@ -17,7 +17,7 @@ public class MiningBotModule extends Module {
 	@Override
 	public void onActivate() {
 		grace = 5;
-		if (mc.player != null && !Miner.INSTANCE.isActive() && mc.gui.screen() == null) mc.gui.setScreen(new MineScreen());
+		if (mc.player != null && !Miner.INSTANCE.isActive() && V.screen() == null) V.setScreen(new MineScreen());
 	}
 
 	@Override
@@ -33,7 +33,7 @@ public class MiningBotModule extends Module {
 			return;
 		}
 		if (Miner.INSTANCE.isActive()) return;
-		Screen s = mc.gui.screen();
+		Screen s = V.screen();
 		if (s instanceof MineScreen) return;
 		toggle();
 	}

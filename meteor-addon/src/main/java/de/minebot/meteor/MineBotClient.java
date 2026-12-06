@@ -1,7 +1,6 @@
 package de.minebot.meteor;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
@@ -12,8 +11,8 @@ public class MineBotClient {
 	public static void init() {
 		MineConfig.load();
 		ClientTickEvents.END_CLIENT_TICK.register(MineBotClient::onEndTick);
-		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "status"),
-			(graphics, deltaTracker) -> Miner.INSTANCE.drawHud(graphics));
+		V.hud(Identifier.fromNamespaceAndPath(MOD_ID, "status"),
+			graphics -> Miner.INSTANCE.drawHud(graphics));
 	}
 
 	private static void onEndTick(Minecraft mc) {
