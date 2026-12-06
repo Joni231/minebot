@@ -1,0 +1,21 @@
+Mining-Bot - Versionen
+======================
+Schema:  A.B.C
+  A = Art des Bots (2 = Mining)
+  B = neue Funktionen
+  C = nur Fehlerkorrekturen
+
+2.0.0
+- Erste Version: Treppe auf Y -58, Hauptgang in 10er-Schritten, alle 4 Bloecke
+  ein Seitentunnel (200 links, 200 rechts), Erze werden als ganze Ader abgebaut,
+  Drops tiefer in der Wand werden geholt.
+- Inventar voll: zurueck zu den Kisten am Startpunkt, einlagern, weitermachen.
+  Steine je nach Schalter einlagern oder liegen lassen.
+- Erze: alle werden mitgenommen und eingelagert.
+- Spitzhacken (Mending): reparieren sich durch die Erfahrung aus den Erzen. Beim Einsammeln
+  der Erfahrung haelt er kurz die am meisten abgenutzte Spitzhacke, damit alle heil werden.
+  Nie unter 30 Haltbarkeit; sonst Wechsel auf eine andere Spitzhacke.
+- Alle Spitzhacken abgenutzt: zurueck zu den Kisten, einlagern, Stand speichern, ausloggen.
+  Spaeter am Startpunkt mit M -> "Fortsetzen" weitermachen.
+- Sicherheit: graebt nie in Lava, deckt Lava ab, baut Loecher zu, wehrt sich mit
+  Schwert und Schild, sparsames Essen. Stand wird gespeichert und kann fortgesetzt werden.

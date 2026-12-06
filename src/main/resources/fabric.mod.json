@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "minebot",
+	"version": "${version}",
+	"name": "Mining-Bot",
+	"description": "Strip-Mining-Bot fuer Diamanten. Taste M: Start/Stopp.",
+	"authors": ["Joni231"],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["de.minebot.MineBotClient"]
+	},
+	"mixins": ["minebot.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

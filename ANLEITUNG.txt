@@ -1,0 +1,22 @@
+Mining-Bot 2.0.0 fuer Minecraft 26.3 (Fabric) - Anleitung
+=========================================================
+
+BAUEN (wie beim PvP-Bot)
+1. Diese ZIP nach C:\Users\Lenovo entpacken -> Ordner C:\Users\Lenovo\minebot
+2. Im Ordner minebot oben in die Adresszeile "cmd" tippen, Enter.
+3. Eingeben:  gradlew.bat build
+4. Fertige Mod: C:\Users\Lenovo\minebot\build\libs\minebot-2.0.0.jar
+5. In Lunar (26.3, Fabric) in den Mods-Tab ziehen. Der PvP-Bot kann daneben bleiben.
+
+VOR DEM START
+- Kisten (oder Faesser) direkt neben die Stelle stellen, an der du startest.
+- Mitnehmen: Spitzhacken (mit Mending), Schwert, Schild in der Zweithand, genug Essen
+  und ca. 1 Stack Cobblestone/Deepslate zum Zubauen.
+- Tipp: F3 + P druecken, damit das Spiel nicht pausiert, wenn du das Fenster wechselst.
+
+BENUTZEN
+- In die gewuenschte Richtung schauen, M druecken -> "Neue Mine".
+- Der Bot baut eine Treppe auf Y -58, graebt den Hauptgang und die Seitentunnel.
+- Nochmal M: Bot stoppt sofort. Der Stand wird gespeichert.
+- Fortsetzen: zum Startpunkt gehen, M -> "Gespeicherte Mine fortsetzen".
+- Oben links siehst du, was er gerade macht und wie viele Erze er abgebaut hat.
