@@ -22,6 +22,7 @@ public class MineBotClient implements ClientModInitializer {
 	}
 
 	private static void onEndTick(Minecraft mc) {
+		Updater.tick();
 		while (key.consumeClick()) {
 			if (Miner.INSTANCE.isActive()) {
 				Miner.INSTANCE.stop("Gestoppt – du hast wieder die Kontrolle. Mit M kannst du später fortsetzen.");

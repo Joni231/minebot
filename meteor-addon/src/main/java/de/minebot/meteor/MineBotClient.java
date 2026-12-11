@@ -16,6 +16,7 @@ public class MineBotClient {
 	}
 
 	private static void onEndTick(Minecraft mc) {
+		Updater.tick();
 		Miner.INSTANCE.tick(mc);
 		if (Addon.MODULE != null) Addon.MODULE.sync();
 	}
